@@ -1,0 +1,6 @@
+{
+  "name": "КОРПУС-4",
+  "description": "Атмосферный 3D-хоррор на выживание от первого лица в заброшенном подземном бункере 1989 года с динамическим фонарём, 3D-звуком и интеллектуальным преследователем.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

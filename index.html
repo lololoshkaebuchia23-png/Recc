@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>КОРПУС-4 — 3D-хоррор на выживание</title>
+    <meta
+      name="description"
+      content="Атмосферный 3D-хоррор на выживание от первого лица в заброшенном подземном бункере 1989 года."
+    />
+    <meta property="og:title" content="КОРПУС-4 — 3D-хоррор на выживание" />
+    <meta
+      property="og:description"
+      content="Найдите 4 силовых предохранителя, запитайте главный щиток и переживите охоту в темноте."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      html,
+      body,
+      #root {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: #07090b;
+        color: #e5e2dc;
+        overflow: hidden;
+      }
+      .boot-fallback {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        height: 100%;
+        padding: 24px;
+        box-sizing: border-box;
+        text-align: center;
+        background-color: #07090b;
+        color: #9e9a92;
+        font-family: 'IBM Plex Mono', ui-monospace, monospace;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+      }
+      .boot-retry {
+        margin-top: 8px;
+        padding: 10px 20px;
+        border: 1px solid rgba(212, 164, 62, 0.7);
+        background-color: #991b1b;
+        color: #f7f4ed;
+        font-family: 'IBM Plex Mono', ui-monospace, monospace;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        cursor: pointer;
+      }
+    </style>
+    <script>
+      (function () {
+        window.__KORPUS_MOUNTED__ = false;
+        function showBootError(reason) {
+          if (window.__KORPUS_MOUNTED__) return;
+          var box = document.getElementById('boot-fallback');
+          if (!box) return;
+          box.innerHTML = '';
+          var title = document.createElement('div');
+          title.style.color = '#f2efe8';
+          title.style.fontWeight = '600';
+          title.textContent = 'КОРПУС-4 · ОШИБКА ЗАПУСКА';
+          var detail = document.createElement('div');
+          detail.style.maxWidth = '480px';
+          detail.style.color = '#a8a39a';
+          detail.style.fontSize = '12px';
+          detail.style.letterSpacing = '0.04em';
+          detail.textContent = reason;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'boot-retry';
+          btn.textContent = 'ПЕРЕЗАГРУЗИТЬ';
+          btn.onclick = function () {
+            window.location.reload();
+          };
+          box.appendChild(title);
+          box.appendChild(detail);
+          box.appendChild(btn);
+        }
+        window.__KORPUS_BOOT_ERROR__ = showBootError;
+        window.addEventListener('error', function (ev) {
+          if (window.__KORPUS_MOUNTED__) return;
+          var msg = (ev && ev.message) || 'Не удалось загрузить модуль приложения.';
+          showBootError(msg);
+        });
+        window.addEventListener('unhandledrejection', function (ev) {
+          if (window.__KORPUS_MOUNTED__) return;
+          var r = ev && ev.reason;
+          var msg = (r && r.message) || String(r || 'Сбой инициализации скрипта.');
+          showBootError(msg);
+        });
+        window.setTimeout(function () {
+          if (window.__KORPUS_MOUNTED__) return;
+          var box = document.getElementById('boot-fallback');
+          if (!box || box.querySelector('.boot-retry')) return;
+          var hint = document.createElement('div');
+          hint.style.maxWidth = '420px';
+          hint.style.color = '#7e7a72';
+          hint.style.fontSize = '11px';
+          hint.style.letterSpacing = '0.06em';
+          hint.textContent = 'Загрузка модулей продолжается... Если страница не отвечает, обновите её.';
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'boot-retry';
+          btn.textContent = 'ОБНОВИТЬ СТРАНИЦУ';
+          btn.onclick = function () {
+            window.location.reload();
+          };
+          box.appendChild(hint);
+          box.appendChild(btn);
+        }, 12000);
+        // Load Google Fonts non-blocking after initial boot so blocked/slow font CDNs never stall startup
+        window.setTimeout(function () {
+          try {
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.media = 'print';
+            link.onload = function () {
+              link.media = 'all';
+            };
+            link.href =
+              'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=PT+Sans+Narrow:wght@400;700&display=swap';
+            document.head.appendChild(link);
+          } catch (e) {}
+        }, 50);
+      })();
+    </script>
+  </head>
+  <body class="bg-[#07090B] text-[#E5E2DC] overflow-hidden select-none" data-state="title">
+    <div id="root">
+      <div class="boot-fallback" id="boot-fallback">
+        <div id="boot-status">КОРПУС-4 · ИНИЦИАЛИЗАЦИЯ...</div>
+      </div>
+    </div>
+    <script
+      type="module"
+      src="/src/main.tsx"
+      onerror="window.__KORPUS_BOOT_ERROR__ && window.__KORPUS_BOOT_ERROR__('Не удалось загрузить скрипт запуска приложения.')"
+    ></script>
+  </body>
+</html>

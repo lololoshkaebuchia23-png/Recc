@@ -1,0 +1,426 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", "PT Sans Narrow", "Arial Narrow", sans-serif;
+  --font-hud: "PT Sans Narrow", "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #030406;
+    color: #e6e2d8;
+    font-family: var(--font-sans);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.font-hud {
+  font-family: var(--font-hud);
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-text-shadow {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.96),
+    0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+/* ============================================================================
+   FORGED-IRON CUT-OUT HORROR UI FRAMES (extracted directly from screenshot)
+   ============================================================================ */
+
+/* Universal 9-slice distressed iron frame for modals, inventory, prompts & secondary plaques */
+.k4-frame {
+  border-style: solid;
+  border-width: 12px;
+  border-color: transparent;
+  border-image-source: url('/assets/ui/frame_9slice.png');
+  border-image-slice: 24 fill;
+  border-image-repeat: stretch;
+  background: transparent;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.72));
+}
+
+.k4-frame-sm {
+  border-style: solid;
+  border-width: 8px;
+  border-color: transparent;
+  border-image-source: url('/assets/ui/frame_9slice.png');
+  border-image-slice: 24 fill;
+  border-image-repeat: stretch;
+  background: transparent;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72));
+}
+
+.k4-frame-amber {
+  border-style: solid;
+  border-width: 12px;
+  border-color: transparent;
+  border-image-source: url('/assets/ui/frame_9slice.png');
+  border-image-slice: 24 fill;
+  border-image-repeat: stretch;
+  background: transparent;
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.76)) drop-shadow(0 0 6px rgba(212, 164, 62, 0.22));
+}
+
+.k4-frame-danger {
+  border-style: solid;
+  border-width: 12px;
+  border-color: transparent;
+  border-image-source: url('/assets/ui/frame_9slice.png');
+  border-image-slice: 24 fill;
+  border-image-repeat: stretch;
+  background: transparent;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 10px rgba(220, 38, 38, 0.42));
+}
+
+.k4-frame-green {
+  border-style: solid;
+  border-width: 12px;
+  border-color: transparent;
+  border-image-source: url('/assets/ui/frame_9slice.png');
+  border-image-slice: 24 fill;
+  border-image-repeat: stretch;
+  background: transparent;
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.76)) drop-shadow(0 0 8px rgba(74, 222, 128, 0.28));
+}
+
+/* Dedicated verbatim cut-out HUD widget frames */
+.k4-hud-objective {
+  background-image: url('/assets/ui/frame_objective.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.78));
+}
+
+.k4-hud-banner {
+  background-image: url('/assets/ui/frame_banner.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.8));
+}
+
+.k4-hud-btn {
+  background-image: url('/assets/ui/frame_btn_sq.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.75));
+  transition: transform 120ms ease, filter 140ms ease;
+}
+
+.k4-hud-btn:hover {
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.85)) brightness(1.18);
+}
+
+.k4-hud-btn:active {
+  transform: scale(0.95);
+}
+
+.k4-hud-btn-active {
+  background-image: url('/assets/ui/frame_btn_sq_active.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 6px rgba(220, 38, 38, 0.35));
+  transition: transform 120ms ease, filter 140ms ease;
+}
+
+.k4-hud-btn-active:hover {
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.88)) brightness(1.15);
+}
+
+.k4-hud-btn-active:active {
+  transform: scale(0.95);
+}
+
+.k4-hud-tutorial {
+  background-image: url('/assets/ui/frame_tutorial.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.78));
+}
+
+.k4-hud-status {
+  background-image: url('/assets/ui/frame_status_panel.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.8));
+}
+
+.k4-hud-controls {
+  background-image: url('/assets/ui/frame_controls.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.8));
+  transition: filter 140ms ease;
+}
+
+.k4-hud-controls:hover {
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.9)) brightness(1.12);
+}
+
+/* Recessed brushed metallic bar track matching screenshot bottom-left status panel */
+.k4-bar-track {
+  border: 1px solid rgba(168, 174, 178, 0.32);
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(14, 16, 18, 0.95) 0%, rgba(28, 31, 34, 0.92) 100%);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.k4-btn-primary {
+  border: 1px solid rgba(220, 68, 60, 0.62);
+  border-radius: 2px;
+  background-color: rgba(128, 20, 20, 0.68);
+  background-image: linear-gradient(
+    180deg,
+    rgba(196, 46, 38, 0.36) 0%,
+    rgba(120, 18, 18, 0.56) 52%,
+    rgba(72, 10, 10, 0.76) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 212, 180, 0.25),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 6px 16px rgba(0, 0, 0, 0.5);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.k4-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.16);
+  border-color: rgba(248, 113, 113, 0.88);
+  background-color: rgba(154, 24, 24, 0.82);
+}
+
+.k4-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.k4-btn-secondary {
+  border: 1px solid rgba(168, 176, 182, 0.32);
+  border-radius: 2px;
+  background-color: rgba(10, 12, 14, 0.66);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(18, 21, 24, 0.45) 55%,
+    rgba(6, 8, 10, 0.72) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.k4-btn-secondary:hover:not(:disabled) {
+  border-color: rgba(220, 68, 60, 0.68);
+  background-color: rgba(24, 16, 16, 0.72);
+  color: #f7f4ec;
+}
+
+/* ============================================================================
+   MAIN MENU & PAUSE MENU FRAMES + LIVE HORROR ANIMATIONS
+   ============================================================================ */
+
+@keyframes k4-ember-breathe {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(245, 130, 32, 0.24)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.85)) brightness(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(251, 146, 60, 0.45)) drop-shadow(0 6px 16px rgba(0, 0, 0, 0.9)) brightness(1.06);
+  }
+}
+
+@keyframes k4-arrow-pulse {
+  0%, 100% {
+    transform: translateX(0) scale(1);
+    filter: drop-shadow(0 0 5px rgba(234, 88, 12, 0.4));
+  }
+  50% {
+    transform: translateX(3px) scale(1.04);
+    filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.65));
+  }
+}
+
+@keyframes k4-bio-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(212, 164, 62, 0.25)) brightness(1);
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(220, 68, 60, 0.5)) brightness(1.12);
+    transform: scale(1.04);
+  }
+}
+
+@keyframes k4-wire-glint {
+  0%, 100% {
+    opacity: 0.86;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 2px 10px rgba(212, 164, 62, 0.28));
+  }
+}
+
+@keyframes k4-panel-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.k4-ember-breathe {
+  animation: k4-ember-breathe 3.6s ease-in-out infinite;
+}
+
+.k4-arrow-pulse {
+  animation: k4-arrow-pulse 2.4s ease-in-out infinite;
+}
+
+.k4-bio-pulse {
+  animation: k4-bio-pulse 3.1s ease-in-out infinite;
+}
+
+.k4-wire-glint {
+  animation: k4-wire-glint 4.2s ease-in-out infinite;
+}
+
+.k4-panel-enter {
+  animation: k4-panel-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.k4-pause-panel {
+  background-image: url('/assets/ui/pause_panel_frame.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 22px 46px rgba(0, 0, 0, 0.94));
+}
+
+.k4-cutout-btn {
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  transition: transform 130ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease;
+}
+
+.k4-cutout-btn:hover:not(:disabled) {
+  filter: brightness(1.16) drop-shadow(0 0 8px rgba(220, 68, 60, 0.35));
+}
+
+.k4-cutout-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Subtle scanline film texture for dread interference (opacity controlled via JS ref) */
+.dread-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* VHS CRT authentic tape playback animations */
+@keyframes vhs-kenburns {
+  0% {
+    transform: scale(1.01) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.075) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(1%, 0.6%, 0);
+  }
+}
+
+@keyframes vhs-tracking {
+  0% {
+    transform: translateY(-20%);
+  }
+  100% {
+    transform: translateY(115%);
+  }
+}
+
+@keyframes vhs-flicker {
+  0%, 100% {
+    opacity: 0.97;
+  }
+  42% {
+    opacity: 0.92;
+  }
+  44% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 0.94;
+  }
+}
+
+@keyframes vhs-cut-glitch {
+  0% {
+    transform: translateX(-8px) skewX(-3deg);
+    opacity: 0.85;
+  }
+  35% {
+    transform: translateX(6px) skewX(2deg);
+    opacity: 0.65;
+  }
+  70% {
+    transform: translateX(-3px);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+
+.vhs-kenburns-active {
+  animation: vhs-kenburns 14s ease-in-out infinite alternate;
+}
+
+.vhs-tracking-bar {
+  animation: vhs-tracking 5.4s linear infinite;
+}
+
+.vhs-crt-flicker {
+  animation: vhs-flicker 3.2s steps(2, end) infinite;
+}
+
+.vhs-cut-glitch-burst {
+  animation: vhs-cut-glitch 220ms steps(4, end) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
